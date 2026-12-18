@@ -140,7 +140,7 @@ Deno.serve(async (req) => {
   form.set("cancel_url", `${base}/upgrade.html?status=cancelled`);
   form.set("client_reference_id", user.id);
   form.set("metadata[user_id]", user.id);
-  if (user.email) form.set("customer_email", user.email);
+  form.set("customer_email", user.email ?? "");
   form.set("line_items[0][quantity]", "1");
   if (STRIPE_PRICE_ID) {
     form.set("line_items[0][price]", STRIPE_PRICE_ID);
@@ -162,7 +162,7 @@ Deno.serve(async (req) => {
   const session = await sRes.json();
   if (!sRes.ok || !session?.url) {
     console.error("stripe session create failed", sRes.status, JSON.stringify(session));
-    return json({ ok: false, error: "stripe_error", message: session?.error?.message ?? "Stripe error" }, 502);
+    return text("stripe error", 502);
   }
 
   // Record the pending upgrade (service role bypasses RLS).

@@ -2,21 +2,21 @@
 // JWT verification is OFF because Google calls this URL directly.
 //
 // Setup once Joseph has a publisher ID:
-//   1. Set the rewarded ad unit's server-side verification URL in Google Ad
-//      Manager (or AdSense) to:
+//   1. In Google Ad Manager (or AdSense) set the rewarded ad unit's
+//      server-side verification URL to:
 //        https://snkmrmjqdkwkqkexhuvf.supabase.co/functions/v1/ac-ad-ssv
 //   2. The app passes the AdCoins view id as the custom data string
 //      (custom_data=<view uuid>). Google signs it and sends it back here.
 //   3. This function verifies Google's ECDSA signature, then credits coins
 //      through ac_complete_ad(..., p_verified = true) as service_role.
 //
-// Only signed callbacks can credit coins on this path. Each transaction_id
-// is used once.
+// Only signed callbacks can credit coins. A client can never call this path
+// without a valid Google signature, and each transaction_id is used once.
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const KEYS_URL = Deno.env.get("SSV_KEYS_URL") ||
-  "https://www.gstatic.com/admanager/ssv-keys.json";
+  "https://gstatic.com/admob/reward/verifier-keys.json";
 
 type SsvKey = { keyId: number; pem: string };
 let cachedKeys: { at: number; keys: SsvKey[] } | null = null;
@@ -103,23 +103,29 @@ async function verifySignature(rawQuery: string): Promise<URLSearchParams | null
   const entry = keys.find((k) => String(k.keyId) === String(keyId));
   if (!entry) return null;
 
-  const pemBody = entry.pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
-  const spki = base64ToBytes(pemBody);
-  const key = await crypto.subtle.importKey(
-    "spki",
-    spki,
-    { name: "ECDSA", namedCurve: "P-256" },
-    false,
-    ["verify"],
-  );
-  const rawSig = derToRaw(base64ToBytes(signature));
-  const ok = await crypto.subtle.verify(
-    { name: "ECDSA", hash: "SHA-256" },
-    key,
-    rawSig,
-    new TextEncoder().encode(message),
-  );
-  return ok ? params : null;
+  try {
+    const pemBody = entry.pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+    const spki = base64ToBytes(pemBody);
+    const key = await crypto.subtle.importKey(
+      "spki",
+      spki,
+      { name: "ECDSA", namedCurve: "P-256" },
+      false,
+      ["verify"],
+    );
+    const rawSig = derToRaw(base64ToBytes(signature));
+    return (await crypto.subtle.verify(
+      { name: "ECDSA", hash: "SHA-256" },
+      key,
+      rawSig,
+      new TextEncoder().encode(message),
+    ))
+      ? params
+      : null;
+  } catch (_e) {
+    // Malformed signature or key: treat as an invalid signature.
+    return null;
+  }
 }
 
 Deno.serve(async (req) => {
