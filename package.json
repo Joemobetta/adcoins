@@ -1,0 +1,13 @@
+{
+  "name": "adcoins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AdCoins: watch rewarded ads, earn coins, cash out. Static PWA on Cloudflare Pages with Supabase backend and Stripe Checkout upgrade.",
+  "scripts": {
+    "dev": "python3 -m http.server 3000 --directory public",
+    "icons": "python3 scripts/make_icons.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.0.0"
+  }
+}
