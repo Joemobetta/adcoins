@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Watch ads — AdCoins</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/app.html"><span class="coin-dot">A</span> AdCoins</a>
+    <nav class="top-links">
+      <button class="btn btn-ghost btn-sm hide" data-install type="button">Install</button>
+      <a href="#" id="signout-btn">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="wrap app">
+    <div id="test-banner" class="note warn small hide">
+      <strong>Test ads are on.</strong> You are seeing a clearly labeled test ad screen, not a real video ad. No advertiser pays for it. The owner must connect an ad network before real ads can run.
+    </div>
+    <div id="live-banner" class="note info small hide">
+      Rewarded ads are live. Coins are added only after the ad network confirms the ad was completed.
+    </div>
+
+    <section class="card balance-card">
+      <div class="row" style="justify-content:center;gap:8px;margin-bottom:6px">
+        <span class="pill blue" id="plan-pill">FREE</span>
+        <span class="pill" id="coins-per-ad">+50 coins per ad</span>
+      </div>
+      <div class="balance-num" id="balance-num">0</div>
+      <div class="balance-usd" id="balance-usd">= $0.00 in coins</div>
+      <div class="muted small" style="margin-top:6px">Each ad pays <span id="per-ad-usd">$0.50</span> in coins</div>
+    </section>
+
+    <section class="card tight">
+      <div class="row" style="margin-bottom:6px">
+        <strong>Progress to cash out</strong>
+        <span class="pill green" id="cashable-num">$0.00</span>
+      </div>
+      <div class="progress"><span id="progress-bar" style="width:0%"></span></div>
+      <div class="small muted" id="progress-text" style="margin-top:7px">$0.00 of $5.00 ready to cash out</div>
+      <div class="progress blue" style="height:6px;margin-top:10px"><span id="total-progress-bar" style="width:0%"></span></div>
+      <div class="tiny muted" id="total-progress-text" style="margin-top:5px">0 of 500 coins (held 7 days)</div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom:10px">
+        <div>
+          <h2 style="margin:0">Watch an ad</h2>
+          <div class="small muted" id="provider-label">Test ad (no real ad yet)</div>
+        </div>
+        <span class="pill" id="ads-today">0 / 30</span>
+      </div>
+      <div class="progress" style="height:7px;margin-bottom:14px"><span id="ads-bar" style="width:0%"></span></div>
+      <button class="btn btn-gold" id="watch-btn" type="button" disabled>Watch ad</button>
+      <div class="small muted center" id="watch-hint" style="margin-top:9px">One ad at a time. Coins are added only after the ad finishes.</div>
+    </section>
+
+    <section class="card gold-card hide" id="premium-note">
+      <div class="row">
+        <div>
+          <span class="pill gold">PREMIUM · $5 ONCE</span>
+          <p class="small" id="upgrade-pitch" style="margin:8px 0 0">Upgrade for $5 once and get +100 coins per ad forever.</p>
+        </div>
+      </div>
+      <a class="btn btn-gold" style="margin-top:12px" href="/upgrade.html">Earn double per ad</a>
+    </section>
+
+    <p class="tiny muted center">Ads today reset at midnight UTC. Coins are held for 7 days before they count toward a payout. The minimum payout is $5.</p>
+  </main>
+
+  <div id="tabbar"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/ads.js"></script>
+  <script src="/js/watch.js"></script>
+</body>
+</html>

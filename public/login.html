@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sign in — AdCoins</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="coin-dot">A</span> AdCoins</a>
+    <nav class="top-links"><a href="/">Home</a></nav>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <h1 id="title">Welcome back</h1>
+      <p class="muted" id="sub">Sign in to watch ads and check your coins.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" data-mode="signin" class="active">Sign in</button>
+        <button type="button" data-mode="signup">Create account</button>
+      </div>
+
+      <div id="form-msg" class="note hide" role="alert"></div>
+
+      <form id="form" novalidate>
+        <div class="field hide" id="name-field">
+          <label for="name">Display name (optional)</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="How should we call you?">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters">
+        </div>
+        <button class="btn btn-gold" id="submit-btn" type="submit">Sign in</button>
+      </form>
+
+      <div class="center muted small" style="margin:14px 0 10px">or</div>
+      <button class="btn btn-ghost" id="google-btn" type="button">Continue with Google</button>
+      <p class="tiny muted center" style="margin-top:14px">By continuing you agree to the <a href="/terms.html">Terms</a> and <a href="/privacy.html">Privacy Policy</a>. You must be 18 or older.</p>
+    </div>
+    <p class="small center"><a href="/">← Back to home</a></p>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

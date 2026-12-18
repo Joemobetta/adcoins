@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AdCoins — Watch ads. Earn coins. Cash out at $5.</title>
+  <meta name="description" content="AdCoins pays you coins for rewarded video ads you choose to watch. Cash out from $5. No auto-play, no tricks.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="AdCoins">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="coin-dot">A</span> AdCoins</a>
+    <nav class="top-links">
+      <a href="#how">How it works</a>
+      <a href="/login.html">Sign in</a>
+      <a class="btn btn-gold btn-sm" href="/login.html?mode=signup">Start</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-coin" aria-hidden="true">🪙</div>
+      <div class="kicker">Rewarded ads you choose to watch</div>
+      <h1>Watch ads. Earn coins. Cash out at $5.</h1>
+      <p>Tap a button, watch one video ad, and get coins when the ad finishes. No auto-play. No hidden ads. No tricks.</p>
+      <div class="stack" style="max-width:360px;margin:0 auto">
+        <a class="btn btn-gold" href="/login.html?mode=signup">Create a free account</a>
+        <a class="btn btn-ghost" href="/login.html">I already have an account</a>
+        <button class="btn btn-ghost hide" data-install type="button">Install AdCoins on this phone</button>
+      </div>
+    </section>
+
+    <section class="grid2" style="margin-top:22px">
+      <div class="stat center">
+        <div class="value gold" id="free-coins">50</div>
+        <div class="label">coins per ad (free)</div>
+      </div>
+      <div class="stat center">
+        <div class="value gold" id="premium-coins">100</div>
+        <div class="label">coins per ad (Premium)</div>
+      </div>
+      <div class="stat center">
+        <div class="value" id="rate">100 coins = $1</div>
+        <div class="label">simple coin value</div>
+      </div>
+      <div class="stat center">
+        <div class="value" id="min-payout">Cash out from $5</div>
+        <div class="label">reviewed by a person</div>
+      </div>
+    </section>
+
+    <section class="card" id="how" style="margin-top:22px">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><strong>Watch one ad</strong><div class="muted small">You tap the button. A rewarded video plays. Coins are added only after the ad reports it was completed.</div></div></div>
+        <div class="step"><div class="n">2</div><div><strong>Coins add up</strong><div class="muted small">Free accounts get <span id="step-free">50</span> coins per ad. Premium gets <span id="step-premium">100</span> coins per ad. Coins are held 7 days, then they can be cashed out.</div></div></div>
+        <div class="step"><div class="n">3</div><div><strong>Cash out from $5</strong><div class="muted small">Request a payout to PayPal, Venmo or Cash App. A person reviews it, then marks it paid.</div></div></div>
+      </div>
+    </section>
+
+    <section class="card gold-card">
+      <div class="row">
+        <div>
+          <span class="pill gold">PREMIUM</span>
+          <h2 style="margin-top:8px">Pay $5 once. Earn double per ad forever.</h2>
+          <p class="muted small" style="margin:0">One payment of <span id="price">$5</span>. No subscription. Your coins per ad double from <span id="pitch-free">50</span> to <span id="pitch-premium">100</span> for life.</p>
+        </div>
+      </div>
+      <a class="btn btn-gold" style="margin-top:14px" href="/upgrade.html">See Premium</a>
+    </section>
+
+    <section class="card">
+      <h2>Honest rules (short version)</h2>
+      <ul class="muted small" style="margin:0;padding-left:18px">
+        <li>Watch ads yourself, one at a time. Limits: 30 ads a day and a short pause between ads.</li>
+        <li>Bots, auto-watching, hidden ads, multiple tabs or fake accounts are fraud. They get accounts flagged and payouts denied.</li>
+        <li>Coins are held 7 days before they count toward a payout. The minimum payout is $5.</li>
+        <li>Payouts are checked by a person. Real ads and real payouts start only after the owner connects the ad network and payout account.</li>
+      </ul>
+      <div class="landing-links" style="margin-top:14px">
+        <a href="/rules.html">Rules</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/app.html">Open app</a>
+      </div>
+    </section>
+
+    <footer class="site">
+      <div>AdCoins by Joegetta Mobetta LLC</div>
+      <div style="margin-top:8px">
+        <a href="/rules.html">Rules</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="mailto:joseph@joemobetta.com">Contact</a>
+      </div>
+      <p class="tiny" style="margin-top:10px">Rewards depend on ad revenue and may change. Coins have no cash value until a payout request is approved and paid.</p>
+    </footer>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    // Show the real numbers from the one config table (ac_config).
+    (async function () {
+      try {
+        const c = await AC.rpc("ac_get_config");
+        const set = function (id, text) { const el = document.getElementById(id); if (el) el.textContent = text; };
+        set("free-coins", AC.fmt(c.coins_per_ad_free));
+        set("premium-coins", AC.fmt(c.coins_per_ad_premium));
+        set("step-free", AC.fmt(c.coins_per_ad_free));
+        set("step-premium", AC.fmt(c.coins_per_ad_premium));
+        set("pitch-free", AC.fmt(c.coins_per_ad_free));
+        set("pitch-premium", AC.fmt(c.coins_per_ad_premium));
+        set("rate", AC.fmt(c.coins_per_dollar) + " coins = $1");
+        set("min-payout", "Cash out from " + AC.usd(c.payout_min_cents));
+        set("price", AC.usd(c.premium_price_cents));
+      } catch (e) { /* defaults stay */ }
+    })();
+  </script>
+</body>
+</html>
