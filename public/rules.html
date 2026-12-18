@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rules — AdCoins</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="coin-dot">A</span> AdCoins</a>
+    <nav class="top-links"><a href="/app.html">Open app</a></nav>
+  </header>
+  <main class="wrap">
+    <h1>Rules</h1>
+    <p class="muted">Plain English. Last updated December 18, 2026.</p>
+
+    <section class="card">
+      <h2>1. How you earn coins</h2>
+      <ul class="small" style="padding-left:18px">
+        <li>You tap a button and watch one rewarded video ad.</li>
+        <li>Coins are added only after the ad reports that it was completed. Closing an ad early earns nothing.</li>
+        <li>Free accounts earn <strong data-cfg="coins_per_ad_free">50</strong> coins per completed ad. Premium accounts earn <strong data-cfg="coins_per_ad_premium">100</strong> coins per completed ad.</li>
+        <li>Coin value: <strong data-cfg="coins_per_dollar">100</strong> coins = $1.</li>
+        <li>Rewards depend on real ad revenue. Ad revenue is roughly <strong data-cfg="usd_per_ad_view_cents">2</strong> cents per US view. The rates can change if ad revenue changes; the app always shows the current rates.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. Limits</h2>
+      <ul class="small" style="padding-left:18px">
+        <li><strong>Daily limit:</strong> <span data-cfg="daily_ad_cap">30</span> completed ads per account per day (the day resets at midnight UTC).</li>
+        <li><strong>Cooldown:</strong> a short pause of <span data-cfg="ad_cooldown_seconds">15</span> seconds between ads.</li>
+        <li><strong>One at a time:</strong> one ad can be open on your account at once. Opening a second tab or device does not let you watch in parallel.</li>
+        <li><strong>One account:</strong> one account per person. Do not create extra accounts to get around limits.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Holds and cash out</h2>
+      <ul class="small" style="padding-left:18px">
+        <li>Coins from each ad are held for <strong data-cfg="hold_days">7</strong> days. After the hold they count toward your cashable balance.</li>
+        <li>The minimum payout is <strong data-cfg="payout_min_cents">$5.00</strong>.</li>
+        <li>You request a payout to PayPal, Venmo or Cash App. One open request at a time. The coins for that request are reserved while it is reviewed.</li>
+        <li>A person reviews each request. They approve it, send the money by hand, and mark it Paid. A rejected request returns its coins to your balance.</li>
+        <li>No money moves automatically. Payouts may take a few days.</li>
+        <li>Make sure your payout email or handle is correct. Money sent to the wrong address may not be recoverable.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>4. Fraud rules (important)</h2>
+      <p class="small">Advertisers pay only for real people watching ads. The following are fraud and are never allowed:</p>
+      <ul class="small" style="padding-left:18px">
+        <li>Bots, scripts, emulators or automated clicking.</li>
+        <li>Auto-watching, background ads, hidden ads, muted tabs left running, or stacking many tabs or devices.</li>
+        <li>Faking ad views, faking completion, or tampering with the app or its requests.</li>
+        <li>Clicking ads yourself without interest, or asking others to click ads for you.</li>
+        <li>VPNs, proxies or location tricks to fake where views come from.</li>
+        <li>Multiple accounts per person, shared accounts, or selling accounts.</li>
+      </ul>
+      <p class="small">We log your IP address, browser details and a device hint with each ad. We flag accounts with unusual speed or volume. A flagged account can still be reviewed, but payouts can be held or denied, and accounts can be closed. Coins earned by fraud are removed.</p>
+    </section>
+
+    <section class="card">
+      <h2>5. Premium</h2>
+      <ul class="small" style="padding-left:18px">
+        <li>Premium is a one-time payment of <strong data-cfg="premium_price_cents">$5.00</strong> that doubles your coins per completed ad for the life of your account.</li>
+        <li>It does not raise the daily ad limit, remove the hold, or lower the payout minimum.</li>
+        <li>Premium is tied to your account and cannot be transferred.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>6. Changes</h2>
+      <p class="small">We can change coin values, limits and these rules. Big changes will be shown in the app. If we stop running AdCoins, cashable balances above the minimum will still be reviewed for payout for a reasonable time.</p>
+      <p class="small">Questions? Email <a href="mailto:joseph@joemobetta.com">joseph@joemobetta.com</a>.</p>
+    </section>
+
+    <footer class="site"><a href="/">Home</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></footer>
+  </main>
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      try {
+        const c = await AC.rpc("ac_get_config");
+        document.querySelectorAll("[data-cfg]").forEach(function (el) {
+          const k = el.getAttribute("data-cfg");
+          if (k === "payout_min_cents" || k === "premium_price_cents") el.textContent = AC.usd(c[k]);
+          else if (k === "usd_per_ad_view_cents") el.textContent = String(c[k]);
+          else el.textContent = AC.fmt(c[k]);
+        });
+      } catch (e) { /* defaults stay */ }
+    })();
+  </script>
+</body>
+</html>
