@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cash out — AdCoins</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/app.html"><span class="coin-dot">A</span> AdCoins</a>
+    <nav class="top-links">
+      <a href="#" id="signout-btn">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="wrap app">
+    <h1>Cash out</h1>
+    <p class="muted" style="margin-top:-4px">Request a payout of your cashable coins. A person reviews every request.</p>
+
+    <section class="card balance-card">
+      <div class="muted small">Cashable now</div>
+      <div class="balance-num" id="cashable-usd">$0.00</div>
+      <div class="balance-usd" id="cashable-coins">0 coins ready</div>
+      <div class="tiny muted" style="margin-top:8px">Minimum payout: <span id="min-label">$5.00</span> · Coins are held <span id="hold-label">7</span> days from each ad.</div>
+    </section>
+
+    <div id="open-request" class="note info hide"></div>
+    <div id="payout-msg" class="note hide" role="status"></div>
+
+    <section class="card" id="form-card">
+      <h2>Request a payout</h2>
+      <form id="payout-form" novalidate>
+        <div class="field">
+          <label for="method">Send to</label>
+          <select class="input" id="method" name="method">
+            <option value="paypal">PayPal</option>
+            <option value="venmo">Venmo</option>
+            <option value="cashapp">Cash App</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="payout_email" id="email-label">PayPal email</label>
+          <input class="input" id="payout_email" name="payout_email" type="text" autocomplete="email" placeholder="you@example.com" maxlength="200" required>
+        </div>
+        <div class="field">
+          <label for="note">Note for the reviewer (optional)</label>
+          <textarea class="input" id="note" name="note" maxlength="300" placeholder="Anything we should know?"></textarea>
+        </div>
+        <button class="btn btn-gold" id="request-btn" type="submit" disabled>Request payout</button>
+        <p class="tiny muted center" style="margin-top:10px">This sends a request only. No money moves automatically. When the request is approved and paid, the status here changes to Paid.</p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Your payout requests</h2>
+      <div class="list" id="payout-list"><div class="list-item"><div><div class="li-title">Loading…</div></div></div></div>
+    </section>
+
+    <section class="card tight">
+      <h3>How payouts work</h3>
+      <ul class="small muted" style="margin:0;padding-left:18px">
+        <li>Coins from ads are held for 7 days, then they count toward your cashable balance.</li>
+        <li>You can have one open request at a time. Its coins are reserved while it is reviewed.</li>
+        <li>An admin approves the request and sends the money by hand, then marks it Paid.</li>
+        <li>If a request is rejected (for example, fraud checks fail), the coins return to your balance.</li>
+        <li>Check your email or handle carefully. Money sent to a wrong address cannot be recovered.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="tabbar"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/payout.js"></script>
+</body>
+</html>

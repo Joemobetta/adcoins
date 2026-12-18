@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wallet — AdCoins</title>
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/app.html"><span class="coin-dot">A</span> AdCoins</a>
+    <nav class="top-links">
+      <a href="#" id="signout-btn">Sign out</a>
+    </nav>
+  </header>
+
+  <main class="wrap app">
+    <h1>Wallet</h1>
+    <p class="muted" style="margin-top:-4px">Your coins, holds and payout history.</p>
+
+    <section class="card balance-card">
+      <div class="muted small">Total coin balance</div>
+      <div class="balance-num" id="w-total">0</div>
+      <div class="balance-usd" id="w-total-usd">$0.00</div>
+    </section>
+
+    <section class="card tight">
+      <div class="row" style="margin-bottom:6px">
+        <strong>Progress to cash out</strong>
+        <span class="pill green" id="w-cashable">$0.00</span>
+      </div>
+      <div class="progress"><span id="w-progress" style="width:0%"></span></div>
+      <div class="small muted" id="w-progress-text" style="margin-top:7px"></div>
+      <a class="btn btn-gold" id="w-payout-link" style="margin-top:12px" href="/payout.html">Request a payout</a>
+    </section>
+
+    <section class="grid2">
+      <div class="stat">
+        <div class="label">On hold</div>
+        <div class="value" id="w-held">0 coins</div>
+        <div class="tiny muted" id="w-held-sub"></div>
+      </div>
+      <div class="stat">
+        <div class="label">Cashable now</div>
+        <div class="value gold" id="w-cashable-sub">0 coins ready</div>
+        <div class="tiny muted">held coins become cashable after the hold</div>
+      </div>
+      <div class="stat">
+        <div class="label">Pending payout</div>
+        <div class="value" id="w-pending">0 coins</div>
+        <div class="tiny muted" id="w-pending-sub"></div>
+      </div>
+      <div class="stat">
+        <div class="label">Paid out</div>
+        <div class="value" id="w-paid">$0.00</div>
+        <div class="tiny muted" id="w-paid-sub"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <div class="list" id="history-list">
+        <div class="list-item"><div><div class="li-title">Loading…</div></div></div>
+      </div>
+      <p class="tiny muted" style="margin-top:12px">Coins from each ad unlock for cash <span id="hold-note">7 days</span> after the ad. Payout requests reserve coins until a person marks the request paid or rejected.</p>
+    </section>
+
+    <p class="small center"><a href="#" id="admin-link" class="hide">Admin panel</a></p>
+  </main>
+
+  <div id="tabbar"></div>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/wallet.js"></script>
+</body>
+</html>
