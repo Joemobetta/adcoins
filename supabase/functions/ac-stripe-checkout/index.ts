@@ -162,7 +162,7 @@ Deno.serve(async (req) => {
   const session = await sRes.json();
   if (!sRes.ok || !session?.url) {
     console.error("stripe session create failed", sRes.status, JSON.stringify(session));
-    return text("stripe error", 502);
+    return json({ ok: false, error: "stripe_error", message: session?.error?.message ?? "Stripe error" }, 502);
   }
 
   // Record the pending upgrade (service role bypasses RLS).
