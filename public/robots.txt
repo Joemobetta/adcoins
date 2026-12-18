@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /wallet.html
+Disallow: /payout.html
+Disallow: /upgrade.html
